@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+
+:root {
+    /* cambiar el color de fondo */
+    --background: rgb(255, 255, 255);
+    --color-primary: #1b4965;
+    --color-secundary: #62b6cb;
+    --color-text-primary: oklch(92.8% 0.006 264.531);
+    --color-button-primary: #5fa8d3;
+}
+
+[data-theme="light"] {
+    /* cambiar el color de fondo */
+    --background: rgb(0, 0, 0);
+    --color-primary: #f1f5f9;
+    --color-secundary: #e2e8f0;
+    --color-text-primary: #334155;
+    --color-button-primary: #e2e8f0;
+}
+[data-theme="dark"] {
+    --color-primary: #0f172a;
+    --color-secundary: #334155;
+    --color-text-primary: #f8fafc;
+    --color-button-primary: #1e293b;
+}
+[data-theme="rose"] {
+    --background: rgb(0, 0, 0);
+    --color-primary: #fce7f3;
+    --color-secundary: #f9a8d4;
+    --color-text-primary: #831843;
+    --color-button-primary: #e8aab7;
+}
+
+@theme {
+    --font-mono: "Geist", sans-serif;
+    --color-primary: var(--color-primary);
+    --color-secundary: var(--color-secundary);
+    --color-gray-primary: var(--color-text-primary);
+    --color-button-primary: var(--color-button-primary)
+}
+
+/* --- 4️⃣ Aplicar las variables en Tailwind --- */
+@layer base {
+    body {
+        background-color: var(--background);
+        color: var(--color-text-primary);
+        font-family: var(--font-geist);
+        transition: all 0.3s ease;
+    }
+}

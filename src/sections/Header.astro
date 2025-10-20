@@ -1,0 +1,39 @@
+<header class="font-mono w-full h-full flex justify-center items-center flex-col">
+    <p class="text-7xl text-center text-primary" >
+        Primary Text
+    </p>
+    <p class="text-6xl text-center text-secundary" >
+        Secundaty Text
+    </p>
+    <p class="text-6xl text-center text-text-primary" >
+        Color Text
+    </p>
+    <button  id="theme-button" class="bg-button-primary w-1/4 rounded-md">
+        Cambiar de tema
+    </button>
+</header>
+
+<script type="module">
+    const themes = ["default", "light", "dark", "rose"];
+    let current = 0;
+
+    const button = document.getElementById("theme-button");
+
+    // Cargar tema guardado en localStorage
+    const savedTheme = localStorage.getItem("theme");
+    console.log(savedTheme);
+    if (savedTheme && themes.includes(savedTheme)) {
+        current = themes.indexOf(savedTheme);
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    } else {
+        document.documentElement.setAttribute("data-theme", themes[0]);
+    }
+
+    // Cambiar tema al hacer clic
+    button.addEventListener("click", () => {
+        current = (current + 1) % themes.length; // siguiente tema
+        const theme = themes[current];
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("theme", theme);
+    });
+</script>
